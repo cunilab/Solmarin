@@ -971,7 +971,7 @@ fn column(clip: i32, x: i32) -> Option<i32> {
     // Twice the distance from the middle, so that pixel centres stay whole numbers.
     let dx = 2 * x + 1 - SIZE;
     let square = 4 * clip * clip - dx * dx;
-    (square >= 0).then(|| square.unsigned_abs().isqrt() as i32 / 2)
+    (square >= 0).then_some(square.unsigned_abs().isqrt() as i32 / 2)
 }
 
 #[cfg(test)]
